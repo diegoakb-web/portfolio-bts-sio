@@ -101,8 +101,63 @@
         <tr><td>PC01 / PC02 / PC03</td><td>Windows 11 Pro</td><td>Postes clients joints au domaine (PC02 et PC03 clonés depuis PC01)</td></tr>
         <tr><td>Kali01</td><td>Kali Linux</td><td>Tests de sécurité</td></tr>
       </table>
+      <figure style="margin:20px 0 28px;">
+        <svg viewBox="0 0 760 360" width="100%" role="img" aria-label="Schéma de l'infrastructure MARTINS CIE : Internet, routeur pfSense, réseau LAN 192.168.25.0/24, contrôleur de domaine, serveur GLPI, machine Kali et postes clients" style="max-width:760px;background:#fff;border:1px solid #eee;border-radius:12px;font-family:Inter,Arial,sans-serif;">
+  <rect x="310" y="14" width="140" height="40" rx="20" fill="#F8F9FA" stroke="#bbb"/>
+  <text x="380" y="39" text-anchor="middle" font-size="14" font-weight="600" fill="#1A1A2E">Internet</text>
+  <line x1="380" y1="54" x2="380" y2="84" stroke="#888" stroke-width="2"/>
+  <text x="392" y="74" font-size="11" fill="#888">WAN (NAT / Bridged)</text>
+  <rect x="240" y="84" width="280" height="62" rx="10" fill="#1A1A2E"/>
+  <text x="380" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Routeur01 · pfSense</text>
+  <text x="380" y="130" text-anchor="middle" font-size="11" fill="#ccc">Passerelle, NAT, pare-feu · LAN 192.168.25.254</text>
+  <line x1="380" y1="146" x2="380" y2="176" stroke="#888" stroke-width="2"/>
+  <rect x="40" y="176" width="680" height="30" rx="6" fill="#E94560"/>
+  <text x="380" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Réseau LAN VMware · 192.168.25.0/24 · DHCP de .25 à .200</text>
+  <line x1="102" y1="206" x2="102" y2="240" stroke="#888" stroke-width="2"/>
+  <rect x="40" y="240" width="124" height="100" rx="10" fill="#fff" stroke="#0F3460" stroke-width="1.5"/>
+  <text x="102" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">DC01</text>
+  <text x="102" y="284" text-anchor="middle" font-size="11" fill="#555">Windows Server 2025</text>
+  <text x="102" y="302" text-anchor="middle" font-size="11" fill="#555">AD DS · DNS · DHCP</text>
+  <text x="102" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#E94560">192.168.25.1</text>
+  <line x1="241" y1="206" x2="241" y2="240" stroke="#888" stroke-width="2"/>
+  <rect x="179" y="240" width="124" height="100" rx="10" fill="#fff" stroke="#0F3460" stroke-width="1.5"/>
+  <text x="241" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">PARC01</text>
+  <text x="241" y="284" text-anchor="middle" font-size="11" fill="#555">Debian 13</text>
+  <text x="241" y="302" text-anchor="middle" font-size="11" fill="#555">GLPI</text>
+  <text x="241" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#E94560">192.168.25.3</text>
+  <line x1="380" y1="206" x2="380" y2="240" stroke="#888" stroke-width="2"/>
+  <rect x="318" y="240" width="124" height="100" rx="10" fill="#fff" stroke="#0F3460" stroke-width="1.5"/>
+  <text x="380" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">Kali01</text>
+  <text x="380" y="284" text-anchor="middle" font-size="11" fill="#555">Kali Linux</text>
+  <text x="380" y="302" text-anchor="middle" font-size="11" fill="#555">Tests de sécurité</text>
+  <text x="380" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#E94560">192.168.25.2</text>
+  <line x1="519" y1="206" x2="519" y2="240" stroke="#888" stroke-width="2"/>
+  <rect x="457" y="240" width="124" height="100" rx="10" fill="#fff" stroke="#0F3460" stroke-width="1.5"/>
+  <text x="519" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">PC01</text>
+  <text x="519" y="284" text-anchor="middle" font-size="11" fill="#555">Windows 11 Pro</text>
+  <text x="519" y="302" text-anchor="middle" font-size="11" fill="#555">Poste client</text>
+  <text x="519" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#E94560">DHCP</text>
+  <line x1="658" y1="206" x2="658" y2="240" stroke="#888" stroke-width="2"/>
+  <rect x="596" y="240" width="124" height="100" rx="10" fill="#fff" stroke="#0F3460" stroke-width="1.5"/>
+  <text x="658" y="264" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">PC02 · PC03</text>
+  <text x="658" y="284" text-anchor="middle" font-size="11" fill="#555">Windows 11 Pro</text>
+  <text x="658" y="302" text-anchor="middle" font-size="11" fill="#555">Clones de PC01</text>
+  <text x="658" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#E94560">DHCP</text>
+</svg>
+        <figcaption style="font-size:12px;color:#888;margin-top:8px;"><strong>Schéma</strong> — Infrastructure MARTINS CIE, d'après le cahier des charges et le rapport de projet (domaine martinscie.lan).</figcaption>
+      </figure>
       <p>Dans l'annuaire, j'ai structuré des unités d'organisation (Utilisateurs, Ordinateurs, Administrateurs), des groupes et des comptes utilisateurs, et placé les postes dans les OU correspondantes.</p>
       <p><strong>État d'avancement au rapport de mars 2026 :</strong> routeur, contrôleur de domaine, postes clients et machine de sécurité opérationnels ; PARC01 installé (IP fixe, SSH, mises à jour) avec le déploiement de GLPI en cours. Pistes suivantes : GPO, durcissement et supervision.</p>
+
+      <h3><i class="fa-solid fa-vial-circle-check" style="color:#E94560;margin-right:8px;"></i>Tests de validation</h3>
+      <table>
+        <tr><th>Élément</th><th>Test</th><th>Résultat constaté</th></tr>
+        <tr><td>pfSense (Routeur01)</td><td>Accès à l'interface web en HTTPS depuis un poste client, après configuration des interfaces WAN/LAN</td><td>Interface accessible, IP LAN 192.168.25.254</td></tr>
+        <tr><td>Contrôleur de domaine (DC01)</td><td>Promotion dans la nouvelle forêt martinscie.lan, distribution DHCP de .25 à .200</td><td>Domaine créé, adresses distribuées aux postes</td></tr>
+        <tr><td>Postes clients (PC01, PC02, PC03)</td><td>Jonction au domaine, puis ouverture de session avec un utilisateur du domaine</td><td>Connexion possible sur chaque poste</td></tr>
+        <tr><td>Machine de sécurité (Kali01)</td><td>Ping vers l'extérieur après mise à jour du système</td><td>Connectivité validée</td></tr>
+        <tr><td>Serveur GLPI (PARC01)</td><td>Accès SSH et mises à jour du système</td><td>Système prêt ; déploiement de GLPI en cours au rapport de mars 2026</td></tr>
+      </table>
 
       <h3><i class="fa-solid fa-triangle-exclamation" style="color:#E94560;margin-right:8px;"></i>Difficultés rencontrées</h3>
       <p>La principale difficulté a été de centraliser et de relier l'ensemble des services (annuaire, DNS, DHCP, postes clients) sur une seule machine serveur, en veillant à ce que chaque composant communique correctement avec les autres sans conflit de configuration. Cela a nécessité de bien comprendre l'ordre d'installation des rôles et les dépendances entre services pour obtenir une infrastructure cohérente et stable.</p>
