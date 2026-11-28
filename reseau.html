@@ -89,6 +89,19 @@
         <li>Tests de validation : authentification des utilisateurs, attribution DHCP, résolution DNS.</li>
       </ol>
 
+      <h3><i class="fa-solid fa-sitemap" style="color:#E94560;margin-right:8px;"></i>Architecture du projet MARTINS CIE</h3>
+      <p>Projet réalisé en équipe de trois (mars 2026) pour la société fictive MARTINS CIE (conception de sites internet), avec le domaine <strong>martinscie.lan</strong> et le réseau 192.168.25.0/24 (passerelle .254, étendue DHCP de .25 à .200).</p>
+      <table>
+        <tr><th>Machine</th><th>Système</th><th>Rôle</th></tr>
+        <tr><td>Routeur01</td><td>pfSense</td><td>Passerelle LAN/WAN, NAT, pare-feu</td></tr>
+        <tr><td>DC01</td><td>Windows Server 2025</td><td>Active Directory, DNS, DHCP</td></tr>
+        <tr><td>PARC01</td><td>Debian 13</td><td>Gestion de parc (GLPI)</td></tr>
+        <tr><td>PC01 / PC02 / PC03</td><td>Windows 11 Pro</td><td>Postes clients joints au domaine (PC02 et PC03 clonés depuis PC01)</td></tr>
+        <tr><td>Kali01</td><td>Kali Linux</td><td>Tests de sécurité</td></tr>
+      </table>
+      <p>Dans l'annuaire, j'ai structuré des unités d'organisation (Utilisateurs, Ordinateurs, Administrateurs), des groupes et des comptes utilisateurs, et placé les postes dans les OU correspondantes.</p>
+      <p><strong>État d'avancement au rapport de mars 2026 :</strong> routeur, contrôleur de domaine, postes clients et machine de sécurité opérationnels ; PARC01 installé (IP fixe, SSH, mises à jour) avec le déploiement de GLPI en cours. Pistes suivantes : GPO, durcissement et supervision.</p>
+
       <h3><i class="fa-solid fa-triangle-exclamation" style="color:#E94560;margin-right:8px;"></i>Difficultés rencontrées</h3>
       <p>La principale difficulté a été de centraliser et de relier l'ensemble des services (annuaire, DNS, DHCP, postes clients) sur une seule machine serveur, en veillant à ce que chaque composant communique correctement avec les autres sans conflit de configuration. Cela a nécessité de bien comprendre l'ordre d'installation des rôles et les dépendances entre services pour obtenir une infrastructure cohérente et stable.</p>
 
